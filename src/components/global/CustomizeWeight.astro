@@ -5,12 +5,13 @@ import "#src/styles/themes.css";
 import Button from "#components/element/Button.astro";
 ---
 
-<div class="weight-customizer" id="weight-customizer" hidden>
+<div class="weight-customizer blured-background" id="weight-customizer" hidden>
     <!-- hidden -->
     <section
-        class="customizer-card blured-background"
+        class="customizer-card"
         role="dialog"
         aria-modal="true"
+        aria-labelledby="customizer-title"
     >
         <Button
             class="close-button"
@@ -20,10 +21,9 @@ import Button from "#components/element/Button.astro";
         >
             ×
         </Button>
-        <h3>Make it yours</h3>
+        <h3 id="customizer-title">Make it yours</h3>
         <p>
-            Choose a theme and accent color. Your choice is saved in a cookie
-            for one week.
+            Choose a theme. Your choice is saved in a cookie for one day.
         </p>
 
         <fieldset>
@@ -76,100 +76,25 @@ import Button from "#components/element/Button.astro";
             </label>
         </fieldset>
 
-        <Button class="save-button" id="customizer-save" format="reverse">
+        <Button
+            class="save-button"
+            id="customizer-save"
+            type="button"
+            format="reverse"
+        >
             Save & Apply
         </Button>
 
+        <p id="customizer-status" role="status" aria-live="polite"></p>
+
         <small>
-            You are here because you just entered Konami Code! You can customize
-            the theme of this website. expire in 1 week.{" "}
+            Enter the Konami Code again any time to change your theme.
         </small>
     </section>
 </div>
 
-<!-- 
 <script>
-
-    const themeNames: Record<string, string> = {
-        sunrise: "Sunrise",
-        ocean: "Ocean",
-        midnight: "Midnight",
-    };
-    let selectedTheme = "sunrise";
-    let previousFocus: HTMLElement | null = null;
-    const cookieName = "weight-customizer-choice";
-
-    const updatePreview = () => {
-    };
-
-    themeButtons.forEach((button) => {
-        button.addEventListener("click", () => {
-            selectedTheme = button.dataset.theme ?? "sunrise";
-            themeButtons.forEach((choice) =>
-                choice.setAttribute("aria-pressed", String(choice === button)),
-            );
-            updatePreview();
-        });
-    });
-    colorInput?.addEventListener("input", updatePreview);
-    closeButton?.addEventListener("click", closeCustomizer);
-    cancelButton?.addEventListener("click", closeCustomizer);
-
-    saveButton?.addEventListener("click", () => {
-        const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
-        const choice = {
-            theme: selectedTheme,
-            color: colorInput?.value ?? "#f28b62",
-        };
-        document.cookie = `${cookieName}=${encodeURIComponent(JSON.stringify(choice))}; expires=${expires.toUTCString()}; max-age=604800; path=/; SameSite=Lax`;
-        expiryMessage &&
-            (expiryMessage.textContent = `Saved! Your choice expires ${expires.toLocaleString()}.`);
-        closeCustomizer();
-    });
-
-    document.addEventListener("keydown", (event) => {
-        // close
-        if (event.key === "Escape" && overlay && !overlay.hidden) {
-            closeCustomizer();
-            return;
-        }
-    });
-
-    overlay?.addEventListener("click", (event) => {
-        if (event.target === overlay) closeCustomizer();
-    });
-    updatePreview();
-</script> -->
-
-<script>
-    const overlay =
-        document.querySelector<HTMLDivElement>("#weight-customizer");
-    const closeButton =
-        document.querySelector<HTMLButtonElement>("#customizer-close");
-    const saveButton =
-        document.querySelector<HTMLButtonElement>("#customizer-save");
-
-    // Setup Open or Close - remember the previously focused element to return focus to it when closing the dialog.
-    let previousFocus: HTMLElement | null = null;
-    const openCustomizer = () => {
-        if (!overlay) return;
-        overlay.hidden = false;
-
-        previousFocus =
-            document.activeElement instanceof HTMLElement
-                ? document.activeElement
-                : null;
-        closeButton?.focus();
-    };
-
-    const closeCustomizer = () => {
-        if (!overlay) return;
-        overlay.hidden = true;
-
-        previousFocus?.focus();
-    };
-
-    // How to open Theme Selector.
+    // konami code: up, up, down, down, left, right, left, right, b, a
     const secretSequence = [
         "ArrowUp",
         "ArrowUp",
@@ -182,6 +107,109 @@ import Button from "#components/element/Button.astro";
         "b",
         "a",
     ];
+
+    // start with binding the elements
+    const overlay =
+        document.querySelector<HTMLDivElement>("#weight-customizer");
+    const closeButton =
+        document.querySelector<HTMLButtonElement>("#customizer-close");
+    const saveButton =
+        document.querySelector<HTMLButtonElement>("#customizer-save");
+    const statusMessage =
+        document.querySelector<HTMLParagraphElement>("#customizer-status");
+    const themeButtons = document.querySelectorAll<HTMLInputElement>(
+        "input[name='EasterEggSelectThemeChoice']",
+    );
+
+    const cookieName = "weight-customizer-choice";
+    const cookieLifetimeSeconds = 24 * 60 * 60;
+    const supportedThemes = new Set(
+        Array.from(themeButtons, (radio) => radio.value),
+    );
+    const defaultTheme =
+        Array.from(themeButtons).find((radio) => radio.checked)?.value ??
+        themeButtons[0]?.value;
+
+    const cookieAttributes = () =>
+        `Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+
+    const removeCookie = () => {
+        document.cookie =
+            `${cookieName}=; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT; ` +
+            cookieAttributes();
+    };
+
+    const readSavedTheme = (): string | null => {
+        const prefix = `${cookieName}=`;
+        const cookie = document.cookie
+            .split(";")
+            .map((entry) => entry.trim())
+            .find((entry) => entry.startsWith(prefix));
+
+        if (!cookie) return null;
+
+        const theme = cookie.slice(prefix.length);
+        if (!supportedThemes.has(theme)) {
+            removeCookie();
+            return null;
+        }
+
+        return theme;
+    };
+
+    const saveCookie = (theme: string): boolean => {
+        const expires = new Date(
+            Date.now() + cookieLifetimeSeconds * 1000,
+        ).toUTCString();
+        document.cookie =
+            `${cookieName}=${theme}; Expires=${expires}; ` +
+            `Max-Age=${cookieLifetimeSeconds}; ${cookieAttributes()}`;
+
+        return readSavedTheme() === theme;
+    };
+
+    const applyTheme = (themeName: string): void => {
+        if (!supportedThemes.has(themeName)) return;
+
+        themeButtons.forEach((radio) => {
+            radio.checked = radio.value === themeName;
+        });
+        document.body.classList.remove(
+            ...Array.from(supportedThemes, (theme) => `theme-${theme}`),
+        );
+        document.body.classList.add(`theme-${themeName}`);
+    };
+
+    const updateThemeFromCookie = (): void => {
+        const theme = readSavedTheme() ?? defaultTheme;
+        if (theme) applyTheme(theme);
+    };
+
+    // Setup Open or Close - remember the previously focused element to return focus to it when closing the dialog.
+    let previousFocus: HTMLElement | null = null;
+    const openCustomizer = () => {
+        if (!overlay) return;
+        statusMessage && (statusMessage.textContent = "");
+        overlay.hidden = false;
+
+        previousFocus =
+            document.activeElement instanceof HTMLElement
+                ? document.activeElement
+                : null;
+        closeButton?.focus();
+    };
+
+    const closeCustomizer = (): void => {
+        if (!overlay) return;
+        overlay.hidden = true;
+
+        previousFocus?.focus();
+
+        updateThemeFromCookie();
+    };
+
+    // now is the each key bindings.
+    // open and close keyboard
     let sequencePosition = 0;
     document.addEventListener("keydown", (event) => {
         // open
@@ -197,6 +225,60 @@ import Button from "#components/element/Button.astro";
             sequencePosition = key === secretSequence[0] ? 1 : 0;
         }
     });
+
+    // Close Button
+    closeButton?.addEventListener("click", () => closeCustomizer());
+
+    // theme selection and preview (Skip)
+    themeButtons.forEach((radio) => {
+        radio.addEventListener("change", (event) => {
+            if (!(event.target instanceof HTMLInputElement)) return;
+
+            const selectedTheme = event.target.value;
+            applyTheme(selectedTheme);
+        });
+    });
+
+    // Save Button
+    saveButton?.addEventListener("click", () => {
+        const selectedTheme = Array.from(themeButtons).find(
+            (radio) => radio.checked,
+        )?.value;
+
+        if (!selectedTheme || !supportedThemes.has(selectedTheme)) {
+            if (statusMessage) {
+                statusMessage.textContent =
+                    "Choose a valid theme before saving.";
+            }
+            return;
+        }
+
+        if (!saveCookie(selectedTheme)) {
+            if (statusMessage) {
+                statusMessage.textContent =
+                    "Your theme could not be saved. Check your browser's cookie settings and try again.";
+            }
+            return;
+        }
+
+        if (statusMessage) {
+            statusMessage.textContent =
+                "Your theme is saved for one day.";
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && overlay && !overlay.hidden) {
+            closeCustomizer();
+        }
+    });
+
+    overlay?.addEventListener("click", (event) => {
+        if (event.target === overlay) closeCustomizer();
+    });
+
+    // fire!
+    updateThemeFromCookie();
 </script>
 
 <style>
@@ -247,6 +329,10 @@ import Button from "#components/element/Button.astro";
 
     .save-button {
         width: 100%;
+    }
+
+    #customizer-status:empty {
+        display: none;
     }
 
     small {
