@@ -1,12 +1,13 @@
 ---
-import type { HTMLAttributes } from 'astro/types';
+import type { HTMLAttributes } from "astro/types";
 
 // Extend HTMLAttributes for both anchor and button elements
-interface Props extends HTMLAttributes<'button'>, Omit<HTMLAttributes<'a'>, 'type'> {
+interface Props
+    extends HTMLAttributes<"button">, Omit<HTMLAttributes<"a">, "type"> {
     /** (optional) The destination URL. If provided, renders as an <a> tag. */
     href?: string;
 
-    /** (optional) The button's style format: general, fill, border, text, or bg */
+    /** (optional) The button's style format: general, fill, border, text, bg, black, or black-bold */
     format?: string;
 
     jsid?: string;
@@ -95,6 +96,50 @@ const finalStyle =
         border-color: var(--theme-light);
     }
 
+    .btn-black {
+        font-size: unset;
+        background-color: var(--text-primary);
+        color: var(--bg-primary);
+        font-weight: 600;
+        border: 2px solid #29262d;
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-family: var(--font-primary);
+        cursor: pointer;
+        border-radius: var(--border-radius);
+        transition: all var(--transition-speed);
+        text-decoration: none;
+        margin-bottom: var(--spacing-xs);
+    }
+
+    .btn-black:hover {
+        background-color: var(--theme-primary);
+        border-color: var(--theme-primary);
+        color: var(--bg-primary);
+    }
+
+    .btn-reverse {
+        font-size: unset;
+        background-color: var(--theme-primary);
+        border-color: var(--theme-primary);
+        color: var(--bg-primary);
+        font-weight: 600;
+        border: 2px solid #29262d;
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-family: var(--font-primary);
+        cursor: pointer;
+        border-radius: var(--border-radius);
+        transition: all var(--transition-speed);
+        text-decoration: none;
+        margin-bottom: var(--spacing-xs);
+    }
+
+    .btn-reverse:hover {
+        background-color: var(--text-primary);
+        border-color: var(--theme-primary);
+
+        color: var(--bg-primary);
+    }
+
     /* Style 2: Border Button */
     .btn-border {
         font-size: unset;
@@ -163,5 +208,16 @@ const finalStyle =
 
     .no-bottom-margin {
         margin-bottom: 0px;
+    }
+
+
+    .round {
+        min-height: 2.7rem;
+        padding: 0.65rem 1rem;
+        border: 1px solid transparent;
+        border-radius: 0.65rem;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 700;
     }
 </style>

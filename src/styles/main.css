@@ -794,6 +794,7 @@ select:focus-visible {
 
 /* Mobile */
 @media (max-width: 600px) {
+
     input,
     textarea,
     select {
@@ -810,5 +811,21 @@ select:focus-visible {
 /* #endregion */
 .hidden {
     display: none !important;
+}
+
+/* #endregion */
+
+/* #region Feature Rich Class */
+.blured-background {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+/* #endregion */
+
+/* #region acsessbility */
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--theme-primary);
+    outline-offset: 2px;
 }
 /* #endregion */
