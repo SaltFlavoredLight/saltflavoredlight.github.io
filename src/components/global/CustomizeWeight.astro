@@ -25,9 +25,10 @@ import Button from "#components/element/Button.astro";
         <h2 id="customizer-title">Make it yours</h2>
         <p id="customizer-help">
             Choose a theme and accent color. Your choice is saved in a cookie
-            for one week.
+            for one week. 
         </p>
 
+        
 <fieldset>
     <legend>Choose a theme</legend>
  
@@ -40,14 +41,14 @@ import Button from "#components/element/Button.astro";
 </fieldset>
 
 
+
         <div class="actions">
             <Button class="save-button" id="customizer-save" type="button">
-                Save choice
-            </Button>
-            <Button class="cancel-button" id="customizer-cancel" type="button">
-                Not now
+                Save & Apply
             </Button>
         </div>
+
+        <small>PS: this setting is across whole website, and it only visible to you, not others.</small>
     </section>
 </div>
 
@@ -235,6 +236,11 @@ import Button from "#components/element/Button.astro";
         flex: 1;
         background: #29262d;
         color: white;
+    }
+
+    small {
+        display: block;
+        margin-top: 1rem;
     }
 
     @media (max-width: 24rem) {
