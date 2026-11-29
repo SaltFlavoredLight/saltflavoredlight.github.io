@@ -8,8 +8,6 @@ import Button from "#components/element/Button.astro";
 <div class="weight-customizer" id="weight-customizer" > <!-- hidden -->
     <section
         class="customizer-card"
-        aria-labelledby="customizer-title"
-        aria-describedby="customizer-help"
         role="dialog"
         aria-modal="true"
     >
@@ -21,10 +19,8 @@ import Button from "#components/element/Button.astro";
         >
             ×
         </Button>
-        <p class="eyebrow">Easter Eggs</p>
-        <h2 id="customizer-title">Make it yours</h2>
+        <h3>Make it yours</h3>
         <p>
-            You are here because you just entered 
             Choose a theme and accent color. Your choice is saved in a cookie
             for one week. 
         </p>
@@ -43,7 +39,6 @@ import Button from "#components/element/Button.astro";
 
 
 
-        <div class="actions">
             <Button
                 class="save-button"
                 id="customizer-save"
@@ -52,20 +47,17 @@ import Button from "#components/element/Button.astro";
             >
                 Save & Apply
             </Button>
-        </div>
 
-        <small>PS: this setting is across whole website, and it only visible to you, not others.</small>
+        <small>You are here because you just entered Konami Code! You can customize the theme of this website. expire in 1 week. </small>
     </section>
 </div>
 
-<!--
+<!-- 
 <script>
     const overlay =
         document.querySelector<HTMLDivElement>("#weight-customizer");
     const closeButton =
         document.querySelector<HTMLButtonElement>("#customizer-close");
-    const cancelButton =
-        document.querySelector<HTMLButtonElement>("#customizer-cancel");
     const saveButton =
         document.querySelector<HTMLButtonElement>("#customizer-save");
 
@@ -216,16 +208,8 @@ import Button from "#components/element/Button.astro";
         text-transform: uppercase;
     }
 
-    .actions {
-        display: flex;
-        gap: 0.65rem;
-        margin-top: 1rem;
-    }
-
     .save-button {
-        font: inherit;
-        font-weight: 700;
-        flex: 1;
+        width: 100%;
     }
 
     small {
