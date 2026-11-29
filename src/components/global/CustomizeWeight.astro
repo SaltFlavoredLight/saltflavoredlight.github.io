@@ -24,6 +24,7 @@ import Button from "#components/element/Button.astro";
         <p class="eyebrow">Easter Eggs</p>
         <h2 id="customizer-title">Make it yours</h2>
         <p>
+            You are here because you just entered 
             Choose a theme and accent color. Your choice is saved in a cookie
             for one week. 
         </p>
@@ -142,12 +143,13 @@ import Button from "#components/element/Button.astro";
         "ArrowUp",
         "ArrowDown",
         "ArrowDown",
-        "ArrowRight",
         "ArrowLeft",
         "ArrowRight",
         "ArrowLeft",
+        "ArrowRight",
         "b",
         "a",
+        "Enter"
     ];
     let sequencePosition = 0;
     document.addEventListener("keydown", (event) => {
@@ -214,20 +216,16 @@ import Button from "#components/element/Button.astro";
         letter-spacing: 0.12em;
         text-transform: uppercase;
     }
-    h2 {
-        margin: 0 2rem 0.5rem 0;
-        font-size: 1.65rem;
-    }
+
     .actions {
         display: flex;
         gap: 0.65rem;
         margin-top: 1rem;
     }
-    .actions button {
+
+    .save-button {
         font: inherit;
         font-weight: 700;
-    }
-    .save-button {
         flex: 1;
     }
 
