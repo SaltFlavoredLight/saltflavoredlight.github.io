@@ -21,7 +21,7 @@ import Button from "#components/element/Button.astro";
         >
             ×
         </Button>
-        <p class="eyebrow">A little hidden extra</p>
+        <p class="eyebrow">Easter Eggs</p>
         <h2 id="customizer-title">Make it yours</h2>
         <p id="customizer-help">
             Choose a theme and accent color. Your choice is saved in a cookie
@@ -224,31 +224,16 @@ import Button from "#components/element/Button.astro";
         margin-top: 1rem;
     }
     .actions button {
-        min-height: 2.7rem;
-        padding: 0.65rem 1rem;
-        border: 1px solid transparent;
-        border-radius: 0.65rem;
-        cursor: pointer;
         font: inherit;
         font-weight: 700;
     }
     .save-button {
         flex: 1;
         background: #29262d;
-        color: white;
     }
 
     small {
         display: block;
         margin-top: 1rem;
-    }
-
-    @media (max-width: 24rem) {
-        .customizer-card {
-            padding: 1.5rem;
-        }
-        .actions {
-            flex-direction: column;
-        }
     }
 </style>
