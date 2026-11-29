@@ -983,6 +983,13 @@ select:focus-visible {
 }
 /* #endregion */
 
+/* #region Feature Rich Class */
+.blured-background {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+/* #endregion */
+
 /* #region acsessbility */
 button:focus-visible,
 input:focus-visible {

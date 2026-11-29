@@ -1,7 +1,8 @@
 # Hello Everyone!
 User-agent: *
 Disallow: /cdn-cgi # Unless you want Information from Cloudflare.
-Disallow: /jesus # Easter Egg number 1: screct project information on the way.
+Disallow: /jesus # Easter egg: future project information may appear here.
+Disallow: /hidden
 
 # This is normal Sitemap.
 Sitemap: https://rayzhi.me/sitemap-0.xml
