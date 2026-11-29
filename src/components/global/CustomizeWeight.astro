@@ -5,9 +5,10 @@ import "#src/styles/themes.css";
 import Button from "#components/element/Button.astro";
 ---
 
-<div class="weight-customizer" id="weight-customizer" > <!-- hidden -->
+<div class="weight-customizer" id="weight-customizer" hidden>
+    <!-- hidden -->
     <section
-        class="customizer-card"
+        class="customizer-card blured-background"
         role="dialog"
         aria-modal="true"
     >
@@ -22,44 +23,72 @@ import Button from "#components/element/Button.astro";
         <h3>Make it yours</h3>
         <p>
             Choose a theme and accent color. Your choice is saved in a cookie
-            for one week. 
+            for one week.
         </p>
 
-        
-<fieldset>
-    <legend>Choose a theme</legend>
- 
-    <label><input type="radio" name="EasterEggSelectThemeChoice" value="rose" checked> Rose Red </label><br>
-    <label><input type="radio" name="EasterEggSelectThemeChoice" value="green"> Nature Green </label><br>
-    <label><input type="radio" name="EasterEggSelectThemeChoice" value="gold"> Shiny Gold </label><br>
-    <label><input type="radio" name="EasterEggSelectThemeChoice" value="purple"> Flower Purple </label><br>
-    <label><input type="radio" name="EasterEggSelectThemeChoice" value="blue"> Sky Blue </label>
+        <fieldset>
+            <legend>Choose a theme</legend>
 
-</fieldset>
+            <label>
+                <input
+                    type="radio"
+                    name="EasterEggSelectThemeChoice"
+                    value="rose"
+                    checked
+                />{" "}
+                Rose Red{" "}
+            </label>
+            <br />
+            <label>
+                <input
+                    type="radio"
+                    name="EasterEggSelectThemeChoice"
+                    value="green"
+                />{" "}
+                Nature Green{" "}
+            </label>
+            <br />
+            <label>
+                <input
+                    type="radio"
+                    name="EasterEggSelectThemeChoice"
+                    value="gold"
+                />{" "}
+                Shiny Gold{" "}
+            </label>
+            <br />
+            <label>
+                <input
+                    type="radio"
+                    name="EasterEggSelectThemeChoice"
+                    value="purple"
+                />{" "}
+                Flower Purple{" "}
+            </label>
+            <br />
+            <label>
+                <input
+                    type="radio"
+                    name="EasterEggSelectThemeChoice"
+                    value="blue"
+                />{" "}
+                Sky Blue{" "}
+            </label>
+        </fieldset>
 
+        <Button class="save-button" id="customizer-save" format="reverse">
+            Save & Apply
+        </Button>
 
-
-            <Button
-                class="save-button"
-                id="customizer-save"
-                type="button"
-                format="black"
-            >
-                Save & Apply
-            </Button>
-
-        <small>You are here because you just entered Konami Code! You can customize the theme of this website. expire in 1 week. </small>
+        <small>
+            You are here because you just entered Konami Code! You can customize
+            the theme of this website. expire in 1 week.{" "}
+        </small>
     </section>
 </div>
 
 <!-- 
 <script>
-    const overlay =
-        document.querySelector<HTMLDivElement>("#weight-customizer");
-    const closeButton =
-        document.querySelector<HTMLButtonElement>("#customizer-close");
-    const saveButton =
-        document.querySelector<HTMLButtonElement>("#customizer-save");
 
     const themeNames: Record<string, string> = {
         sunrise: "Sunrise",
@@ -69,22 +98,6 @@ import Button from "#components/element/Button.astro";
     let selectedTheme = "sunrise";
     let previousFocus: HTMLElement | null = null;
     const cookieName = "weight-customizer-choice";
-
-    const openCustomizer = () => {
-        if (!overlay) return;
-        previousFocus =
-            document.activeElement instanceof HTMLElement
-                ? document.activeElement
-                : null;
-        overlay.hidden = false;
-        closeButton?.focus();
-    };
-
-    const closeCustomizer = () => {
-        if (!overlay) return;
-        overlay.hidden = true;
-        previousFocus?.focus();
-    };
 
     const updatePreview = () => {
     };
@@ -129,6 +142,33 @@ import Button from "#components/element/Button.astro";
 </script> -->
 
 <script>
+    const overlay =
+        document.querySelector<HTMLDivElement>("#weight-customizer");
+    const closeButton =
+        document.querySelector<HTMLButtonElement>("#customizer-close");
+    const saveButton =
+        document.querySelector<HTMLButtonElement>("#customizer-save");
+
+    // Setup Open or Close - remember the previously focused element to return focus to it when closing the dialog.
+    let previousFocus: HTMLElement | null = null;
+    const openCustomizer = () => {
+        if (!overlay) return;
+        overlay.hidden = false;
+
+        previousFocus =
+            document.activeElement instanceof HTMLElement
+                ? document.activeElement
+                : null;
+        closeButton?.focus();
+    };
+
+    const closeCustomizer = () => {
+        if (!overlay) return;
+        overlay.hidden = true;
+
+        previousFocus?.focus();
+    };
+
     // How to open Theme Selector.
     const secretSequence = [
         "ArrowUp",
@@ -141,7 +181,6 @@ import Button from "#components/element/Button.astro";
         "ArrowRight",
         "b",
         "a",
-        "Enter"
     ];
     let sequencePosition = 0;
     document.addEventListener("keydown", (event) => {
@@ -168,12 +207,11 @@ import Button from "#components/element/Button.astro";
         position: fixed;
         inset: 0;
         z-index: 9999;
-        display: grid;
-        place-items: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         padding: 1.25rem;
         background: rgba(12, 15, 24, 0.137);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
     }
     .customizer-card {
         position: relative;
@@ -183,10 +221,9 @@ import Button from "#components/element/Button.astro";
         padding: 2rem;
         border: 1px solid rgb(255 255 255 / 55%);
         border-radius: 1.25rem;
-        background: #fffdfb;
-        color: #24232a;
+        background: var(--bg-primary);
+        color: var(--text-primary);
         box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.39);
-        font: inherit;
     }
     .close-button {
         position: absolute;
@@ -199,7 +236,7 @@ import Button from "#components/element/Button.astro";
         font-size: 1.8rem;
         line-height: 1;
     }
-    
+
     .eyebrow {
         color: var(--theme-primary);
         font-size: 0.75rem;
