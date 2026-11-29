@@ -95,11 +95,10 @@ const finalStyle =
         border-color: var(--theme-light);
     }
 
-    .btn-black,
-    .btn-black-bold {
+    .btn-black {
         font-size: unset;
-        background-color: #29262d;
-        color: #ffffff;
+        background-color: var(--text-primary);
+        color: var(--bg-primary);
         font-weight: 600;
         border: 2px solid #29262d;
         padding: var(--spacing-xs) var(--spacing-sm);
@@ -112,12 +111,6 @@ const finalStyle =
     }
 
     .btn-black:hover {
-        background-color: var(--bg-alt);
-        border-color: var(--bg-alt);
-        color: var(--text-primary);
-    }
-
-    .btn-black-bold:hover {
         background-color: var(--theme-primary);
         border-color: var(--theme-primary);
         color: var(--bg-primary);
